@@ -3,6 +3,7 @@ package com.atelier_floral.backend.utils;
 import com.atelier_floral.backend.model.User;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Component;
 
@@ -12,7 +13,8 @@ import java.util.Date;
 @Component
 public class JwtUtil {
 
-    private final String SECRET_KEY = "hj81yp65Ia8t0LyVRLSHOo4jqouft1TGM0G4i3wNGZU";
+    @Value("${token.secret}")
+    private String SECRET_KEY;
     private final long EXPIRATION_MS = 30 * 60 * 60 * 1000;
 
     private final Key key = Keys.hmacShaKeyFor(SECRET_KEY.getBytes());
